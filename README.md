@@ -20,12 +20,12 @@ firewall, пост-проверка целостности, мультикопи
 | Архив | Что внутри | Когда менять |
 |---|---|---|
 | `base.zip` | инвариантный контент игры: `cstrike/`, `cstrike_hd/`, `valve/`, `platform/`, движковые DLL (`hw.dll`, `libcef.dll`, `icudt.dll`, `Mss32.dll`, …) | почти никогда |
-| `2.5.4.zip` | файлы версии NextClient: `cstrike.exe`, `next_lib.dll`, `next_engine_mini.dll`, `nitro_api2.dll`, `FileSystem_Proxy.dll`, `steam_api.dll`, `cstrike/cl_dlls/*`, `platform/defaults/*`, локализации | при каждом апдейте клиента |
+| `2.5.5.zip` | файлы версии NextClient: `cstrike.exe`, `next_lib.dll`, `next_engine_mini.dll`, `nitro_api2.dll`, `FileSystem_Proxy.dll`, `steam_api.dll`, `cstrike/cl_dlls/*`, `platform/defaults/*`, локализации | при каждом апдейте клиента |
 
 | Файл | Размер | SHA256 |
 |---|---|---|
 | [`base.zip`](../../releases/latest) | 302 МБ | `dfa5bcdaca4e910ac66c30299068eb5b65aa6e4416531d8f5f180c7405108931` |
-| [`2.5.4.zip`](2.5.4.zip) | 21,5 МБ | `eda4cdfbf8e92b91d98e8fe0e9890daa22b38ebb61ff4e5eb434e3d60231cdcb` |
+| [`2.5.5.zip`](2.5.5.zip) | 15,5 МБ | `dcef75bb4427a092b372c258fc5d29c0233b08c0f93b24934b5bbd9f40f6322e` |
 
 Проверить, что архив скачался целым:
 
@@ -62,17 +62,17 @@ base/            patch/             → итоговое дерево (staging)
 
 ## 3. Шаг 1. Склеить дерево
 
-Распакуй `base.zip` и `2.5.4.zip` в отдельные папки, затем склей в `assembled`:
+Распакуй `base.zip` и `2.5.5.zip` в отдельные папки, затем склей в `assembled`:
 
 ```powershell
 # структура рабочей папки
 #   .\client\base\           — распакованный base.zip
-#   .\client\patch\2.5.4\    — распакованный 2.5.4.zip
+#   .\client\patch\2.5.5\    — распакованный 2.5.5.zip
 #   .\assembled\             — результат (его и пакуем)
 
 Remove-Item -Recurse -Force .\assembled -ErrorAction SilentlyContinue
 robocopy .\client\base        .\assembled /E /NFL /NDL /NJH /NJS
-robocopy .\client\patch\2.5.4 .\assembled /E /NFL /NDL /NJH /NJS
+robocopy .\client\patch\2.5.5 .\assembled /E /NFL /NDL /NJH /NJS
 ```
 
 Второй `robocopy` затирает файлы базы файлами патча — это и есть overlay.
@@ -96,7 +96,7 @@ Get-ChildItem .\assembled -Include *.log,*.mdmp -Recurse | Remove-Item -Force
 
 1. Удалить из папки игры **старые лаунчеры**: `cs.exe`, `hl.exe` и старый `cstrike.exe` —
    иначе игроки будут запускать старый движок, а не NextClient.
-2. Распаковать `2.5.4.zip` в папку игры **с заменой** файлов.
+2. Распаковать `2.5.5.zip` в папку игры **с заменой** файлов.
 3. Перевести **ярлыки** (рабочий стол, меню «Пуск», автозапуск) на `cstrike.exe` из патча —
    это и есть новый лаунчер.
 
@@ -255,7 +255,7 @@ HKCU\Software\Valve\Half-Life\nextclient\<hash>
 ```iss
 ; minimal.iss — скелет установщика NextClient. UTF-8 with BOM!
 #define ClientName  "CS 1.6 NextClient"
-#define Version     "2.5.4"
+#define Version     "2.5.5"
 #define Branch      "main"
 #define SrcStage    "assembled"      ; готовое дерево из шага 1
 #define RunExe      "cstrike.exe"

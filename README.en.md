@@ -20,12 +20,12 @@ needs: registry pre-seed, a per-copy key hashed from the install path, and insta
 | Archive | What's inside | How often it changes |
 |---|---|---|
 | `base.zip` | invariant game content: `cstrike/`, `cstrike_hd/`, `valve/`, `platform/`, engine DLLs (`hw.dll`, `libcef.dll`, `icudt.dll`, `Mss32.dll`, …) | almost never |
-| `2.5.4.zip` | files of this NextClient version: `cstrike.exe`, `next_lib.dll`, `next_engine_mini.dll`, `nitro_api2.dll`, `FileSystem_Proxy.dll`, `steam_api.dll`, `cstrike/cl_dlls/*`, `platform/defaults/*`, localizations | on every client update |
+| `2.5.5.zip` | files of this NextClient version: `cstrike.exe`, `next_lib.dll`, `next_engine_mini.dll`, `nitro_api2.dll`, `FileSystem_Proxy.dll`, `steam_api.dll`, `cstrike/cl_dlls/*`, `platform/defaults/*`, localizations | on every client update |
 
 | File | Size | SHA256 |
 |---|---|---|
 | [`base.zip`](../../releases/latest) | 302 MB | `dfa5bcdaca4e910ac66c30299068eb5b65aa6e4416531d8f5f180c7405108931` |
-| [`2.5.4.zip`](2.5.4.zip) | 21.5 MB | `eda4cdfbf8e92b91d98e8fe0e9890daa22b38ebb61ff4e5eb434e3d60231cdcb` |
+| [`2.5.5.zip`](2.5.5.zip) | 15.5 MB | `dcef75bb4427a092b372c258fc5d29c0233b08c0f93b24934b5bbd9f40f6322e` |
 
 Verify your download:
 
@@ -62,17 +62,17 @@ version from the **last** layer that contains that file.
 
 ## 3. Step 1. Merge the tree
 
-Unpack `base.zip` and `2.5.4.zip` into separate folders, then merge them into `assembled`:
+Unpack `base.zip` and `2.5.5.zip` into separate folders, then merge them into `assembled`:
 
 ```powershell
 # working folder layout
 #   .\client\base\           — unpacked base.zip
-#   .\client\patch\2.5.4\    — unpacked 2.5.4.zip
+#   .\client\patch\2.5.5\    — unpacked 2.5.5.zip
 #   .\assembled\             — result (this is what gets packed)
 
 Remove-Item -Recurse -Force .\assembled -ErrorAction SilentlyContinue
 robocopy .\client\base        .\assembled /E /NFL /NDL /NJH /NJS
-robocopy .\client\patch\2.5.4 .\assembled /E /NFL /NDL /NJH /NJS
+robocopy .\client\patch\2.5.5 .\assembled /E /NFL /NDL /NJH /NJS
 ```
 
 The second `robocopy` overwrites base files with patch files — that's the overlay.
@@ -95,7 +95,7 @@ You don't need `base.zip` — the patch applies straight on top of your build:
 
 1. Delete the **old launchers** from the game folder: `cs.exe`, `hl.exe` and the old `cstrike.exe` —
    otherwise players will keep starting the old engine instead of NextClient.
-2. Unpack `2.5.4.zip` into the game folder, **overwriting** files.
+2. Unpack `2.5.5.zip` into the game folder, **overwriting** files.
 3. Repoint every **shortcut** (desktop, Start menu, autostart) at `cstrike.exe` from the patch —
    that's the new launcher.
 
@@ -257,7 +257,7 @@ messages break) and compile.
 ```iss
 ; minimal.iss — NextClient installer skeleton. UTF-8 with BOM!
 #define ClientName  "CS 1.6 NextClient"
-#define Version     "2.5.4"
+#define Version     "2.5.5"
 #define Branch      "main"
 #define SrcStage    "assembled"      ; the merged tree from step 1
 #define RunExe      "cstrike.exe"
