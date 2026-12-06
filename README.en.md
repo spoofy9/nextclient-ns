@@ -70,7 +70,7 @@ untouched.
 | File | Size | SHA256 |
 |---|---|---|
 | [`base.zip`](../../releases/latest) | 302 MB | `dfa5bcdaca4e910ac66c30299068eb5b65aa6e4416531d8f5f180c7405108931` |
-| [`2.5.5.zip`](2.5.5.zip) | 15.5 MB | `dcef75bb4427a092b372c258fc5d29c0233b08c0f93b24934b5bbd9f40f6322e` |
+| [`2.5.5.zip`](2.5.5.zip) | 15.5 MB | `4dfb841f6ae7f4834bbbe5d8733c76eebdc1cb7a1a4fc743becdd4086719f665` |
 
 Verify your download:
 
