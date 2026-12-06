@@ -15,6 +15,51 @@ needs: registry pre-seed, a per-copy key hashed from the install path, and insta
 
 ---
 
+## 0. Distribution rules
+
+There are only two rules, both simple. Everything else is up to you.
+
+### Rule 1. Do not touch the "Unique" tab
+
+Not allowed:
+
+- removing or hiding the "Unique" tab;
+- renaming it;
+- replacing its contents with your own server list;
+- cutting it out of the interface by patching client files.
+
+Allowed:
+
+- adding your own servers and showing them in the "Internet" tab;
+- setting your own domain, your own `partner.id`, your own branch;
+- changing the installer's look, icons, shortcuts, language;
+- shipping your own content — maps, models, sounds.
+
+In short: do what you like with the build, but the "Unique" tab must stay where it is and work
+exactly as it does in the official client. Builds where it is removed or replaced must not be
+distributed.
+
+### Rule 2. Distribute it honestly
+
+Nothing grey or black — that is, nothing where the player gets the client by deception or
+without wanting to:
+
+- **substituting other people's builds** — serving your client in place of someone else's,
+  hijacking their download links, uploading your build under their name;
+- **passing the build off as the official one or as someone else's** — their brand, logos,
+  domain or community name;
+- **installing the client without the player knowing** — silent installs, bundling it with
+  another program, slipping it in alongside something else;
+- **distributing it through warez, cheats and the like** — inside cheat packs, cracks or
+  "free" bundles of dubious origin;
+- **faking the tags** — someone else's `partner.id`, inflated `uid` or launch statistics.
+
+Put simply: people must know what they are downloading and from whom. Anything that relies on
+deception or on impersonating someone else is outside the rules, even if the "Unique" tab is
+untouched.
+
+---
+
 ## 1. What's in the pack
 
 | Archive | What's inside | How often it changes |
