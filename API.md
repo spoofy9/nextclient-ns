@@ -1,3 +1,5 @@
+**Русский** · [English](API.en.md)
+
 # Game Coordinator API
 
 Документация по self-hosted бэкенду для NextClient CS 1.6: клиент ходит на ваш сервер,
