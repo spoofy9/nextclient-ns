@@ -187,7 +187,8 @@ are not part of this pack.
 your `/gc` implementation) to decrypt requests and encrypt responses. Keys are never written into
 the game files.
 
-**API documentation:** <https://api.cs16nextclient.com/2.4.0> — request/response format, headers
+**API documentation:** [API.md](API.md) in this repository (original —
+<https://api.cs16nextclient.com/2.4.0>) — request/response format, the mandatory healthcheck, headers
 (`branch`, `buildversion`, `partner`, `uid`, `launchgamecount`, `kind`, `self-hosted`, and behind
 Cloudflare `cf-connecting-ip`, `cf-ipcountry`) and every method:
 
@@ -509,7 +510,7 @@ need it):
 
 ## 10. Links
 
-- Game Coordinator API documentation: <https://api.cs16nextclient.com/2.4.0>
+- Game Coordinator API documentation: [API.md](API.md) (original — <https://api.cs16nextclient.com/2.4.0>)
 - Encryption keys, API questions: Telegram [@eto_bylo_letom](https://t.me/eto_bylo_letom)
 - Official client site: <https://cs16nextclient.com>
 - Inno Setup 6 (download): <https://jrsoftware.org/isdl.php>

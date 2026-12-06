@@ -186,7 +186,8 @@ steam_mode 1
 твоей реализации `/gc`), чтобы расшифровывать запросы и шифровать ответы. В файлы игры ключи
 не прописываются.
 
-**Документация API:** <https://api.cs16nextclient.com/2.4.0> — формат запроса/ответа, заголовки
+**Документация API:** [API.md](API.md) в этом репозитории (оригинал —
+<https://api.cs16nextclient.com/2.4.0>) — формат запроса/ответа, обязательный healthcheck, заголовки
 (`branch`, `buildversion`, `partner`, `uid`, `launchgamecount`, `kind`, `self-hosted`,
 за Cloudflare — `cf-connecting-ip`, `cf-ipcountry`) и все методы:
 
@@ -505,7 +506,7 @@ end;
 
 ## 10. Ссылки
 
-- Документация Game Coordinator API: <https://api.cs16nextclient.com/2.4.0>
+- Документация Game Coordinator API: [API.md](API.md) (оригинал — <https://api.cs16nextclient.com/2.4.0>)
 - Ключи шифрования, вопросы по API: Telegram [@eto_bylo_letom](https://t.me/eto_bylo_letom)
 - Официальный сайт клиента: <https://cs16nextclient.com>
 - Inno Setup 6 (скачать): <https://jrsoftware.org/isdl.php>
